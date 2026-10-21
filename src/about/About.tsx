@@ -14,27 +14,25 @@ const About = (props: AboutProps) => {
     const { models, photoLibraryEndpoint } = props
     const nodeRef = useRef<HTMLDivElement>(null)
 
-    const Models = () => {
-        return (
-            <div className='models mt-4'>
-                <h2 className='mb-4'>Models</h2>
-                <p>Special thanks to these amazing models</p>
-                <div className='d-flex justify-content-center flex-wrap models-list'>
-                    {models.map((model) => {
-                        return (
-                            <Model
-                                key={model.id}
-                                fullname={model.fullname}
-                                thumbnailUrl={photoLibraryEndpoint + model.thumbnailUrl}
-                                thumbnail2xUrl={photoLibraryEndpoint + model.thumbnail2xUrl}
-                                instagram={model.instagram}
-                            />
-                        )
-                    })}
-                </div>
+    const modelsSection = (
+        <div className='models mt-4'>
+            <h2 className='mb-4'>Models</h2>
+            <p>Special thanks to these amazing models</p>
+            <div className='d-flex justify-content-center flex-wrap models-list'>
+                {models.map((model) => {
+                    return (
+                        <Model
+                            key={model.id}
+                            fullname={model.fullname}
+                            thumbnailUrl={photoLibraryEndpoint + model.thumbnailUrl}
+                            thumbnail2xUrl={photoLibraryEndpoint + model.thumbnail2xUrl}
+                            instagram={model.instagram}
+                        />
+                    )
+                })}
             </div>
-        )
-    }
+        </div>
+    )
 
     return (
         <CSSTransition nodeRef={nodeRef} in={true} timeout={25} classNames='fade' appear>
@@ -42,12 +40,12 @@ const About = (props: AboutProps) => {
                 <div className='about-me'>
                     <div className='profile-picture'>
                         <img
-                            src={process.env.PUBLIC_URL + '/me.jpg'}
+                            src={import.meta.env.BASE_URL + 'me.jpg'}
                             srcSet={
-                                process.env.PUBLIC_URL +
-                                '/me.jpg 1x, ' +
-                                process.env.PUBLIC_URL +
-                                '/me_2x.jpg 2x'
+                                import.meta.env.BASE_URL +
+                                'me.jpg 1x, ' +
+                                import.meta.env.BASE_URL +
+                                'me_2x.jpg 2x'
                             }
                             sizes='150px'
                             alt='me'
@@ -109,7 +107,7 @@ const About = (props: AboutProps) => {
                         </div>
                     </div>
                 </div>
-                {models.length > 0 && <Models />}
+                {models.length > 0 && modelsSection}
             </div>
         </CSSTransition>
     )

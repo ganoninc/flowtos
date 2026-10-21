@@ -26,7 +26,7 @@ It aims to be simple and content focused.
 #### 1. javascript
 
 ```bash
-npm install
+pnpm install
 ```
 
 #### 2. python
@@ -72,5 +72,5 @@ python3 buildPhotoLibraryRessources.py
 ### Running the app locally
 
 ```bash
-npm start
+pnpm start
 ```

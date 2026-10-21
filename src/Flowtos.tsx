@@ -75,7 +75,7 @@ const Flowtos = ({ photoLibraryEndpoint }: FlowtosProps) => {
 
     const currentYear = new Date().getFullYear()
 
-    const MainContent = () => {
+    const renderMainContent = () => {
         switch (loadingState.status) {
             case LoadingStatus.ERROR:
                 return <ErrorMessage />
@@ -149,9 +149,7 @@ const Flowtos = ({ photoLibraryEndpoint }: FlowtosProps) => {
                         <span className='text-muted'>Romain J. Giovanetti</span>
                         <h1 className='mt-2'>Jeu de Lumières</h1>
                     </header>
-                    <main>
-                        <MainContent />
-                    </main>
+                    <main>{renderMainContent()}</main>
                     <footer className='pb-5 footer'>
                         <Container>
                             <span className='small text-muted'>

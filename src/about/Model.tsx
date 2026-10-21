@@ -8,7 +8,7 @@ type ModelProps = Pick<ModelType, 'fullname' | 'thumbnailUrl' | 'thumbnail2xUrl'
 const Model = (props: ModelProps): React.JSX.Element => {
     const { instagram, thumbnailUrl, thumbnail2xUrl, fullname } = props
 
-    const InstagramLink = (): React.JSX.Element => (
+    const instagramLink = (
         <a
             className='instagram-link'
             href={'https://www.instagram.com/' + instagram}
@@ -32,7 +32,7 @@ const Model = (props: ModelProps): React.JSX.Element => {
             />
             <div className='d-flex flex-column justify-content-center label'>
                 <span className='fullname'>{fullname}</span>
-                {instagram !== undefined && <InstagramLink />}
+                {instagram !== undefined && instagramLink}
             </div>
         </div>
     )
