@@ -1,0 +1,112 @@
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
+import { useLocation } from 'react-router'
+import Menu from './Menu'
+import RoutesConfig from './RoutesConfig'
+import LoadingIndicator from './LoadingIndicator'
+import ContentReady from './ContentReady'
+import SSRRedirect from './SSRRedirect'
+import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from './menuNavigation'
+import { preloadRouteChunks } from './preloadRoutes'
+import type { PhotoLibraryIndex } from './types'
+
+const Photos = lazy(() => import('./photos/Photos'))
+const Albums = lazy(() => import('./albums/Albums'))
+const Album = lazy(() => import('./albums/Album'))
+const About = lazy(() => import('./about/About'))
+const PageNotFound = lazy(() => import('./page-not-found/PageNotFound'))
+
+type MainContentProps = {
+    photoLibraryIndex: PhotoLibraryIndex
+    photoLibraryEndpoint: string
+}
+
+const MainContent = ({ photoLibraryIndex, photoLibraryEndpoint }: MainContentProps) => {
+    const location = useLocation()
+    const activeItemKey = getActiveMenuItemKey(location.pathname)
+    const displayAlbums = photoLibraryIndex.albums.length > 0
+    const activeIndex = getMenuItems(displayAlbums).indexOf(activeItemKey)
+
+    const previousIndexRef = useRef<number | null>(null)
+
+    useEffect(() => {
+        const preload = () => {
+            void preloadRouteChunks()
+        }
+
+        // Preload the other route components when the main thread has spare time
+        if (window.requestIdleCallback !== undefined) {
+            const handle = window.requestIdleCallback(preload)
+            return () => window.cancelIdleCallback(handle)
+        }
+
+        // Some web browsers (Safari) don't support requestIdleCallback,
+        // we simulate it using the event loop via a timeout
+        const handle = window.setTimeout(preload, 1000)
+        return () => window.clearTimeout(handle)
+    }, [])
+
+    // Only starts the slide once the routed content has actually been committed, so the
+    // loading fallback is never part of the animation.
+    const revealContent = useCallback(
+        (node: HTMLDivElement) => {
+            const previousIndex = previousIndexRef.current
+            if (activeIndex >= 0) {
+                previousIndexRef.current = activeIndex
+            }
+
+            const direction = getSlideDirection(previousIndex, activeIndex)
+            if (direction !== null) {
+                node.classList.add(`menu-content--${direction}`)
+            }
+        },
+        [activeIndex],
+    )
+
+    return (
+        <>
+            <Menu displayAlbums={displayAlbums} activeItemKey={activeItemKey} />
+            <Suspense fallback={<LoadingIndicator />}>
+                <ContentReady key={activeItemKey} onReady={revealContent}>
+                    <RoutesConfig
+                        Photos={
+                            <Photos
+                                photoList={photoLibraryIndex.allPhotos}
+                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                photoLibraryEndpoint={photoLibraryEndpoint}
+                            />
+                        }
+                        Albums={
+                            <Albums
+                                albumList={photoLibraryIndex.albums}
+                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                photoLibraryEndpoint={photoLibraryEndpoint}
+                            />
+                        }
+                        Album={
+                            <Album
+                                albumList={photoLibraryIndex.albums}
+                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                photoLibraryEndpoint={photoLibraryEndpoint}
+                            />
+                        }
+                        About={
+                            <About
+                                models={photoLibraryIndex.models}
+                                photoLibraryEndpoint={photoLibraryEndpoint}
+                            />
+                        }
+                        PageNotFound={
+                            <PageNotFound
+                                photos={photoLibraryIndex.sharedPhotosData}
+                                photoLibraryEndpoint={photoLibraryEndpoint}
+                            />
+                        }
+                        SSRRedirect={<SSRRedirect />}
+                    />
+                </ContentReady>
+            </Suspense>
+        </>
+    )
+}
+
+export default MainContent

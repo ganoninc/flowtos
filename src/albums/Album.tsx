@@ -28,7 +28,7 @@ const Album = (props: AlbumProps) => {
                 <NavLink to={Route.ALBUMS}>
                     <div className='action-btn-left'>
                         <img className='back-sign' src={BackSignImg} alt='Back sign' height={33} />
-                        <span className='label'>Back</span>
+                        <span className='label'>Back to albums</span>
                     </div>
                 </NavLink>
                 <div className='album-title'>

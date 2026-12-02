@@ -1,21 +1,32 @@
-.nav-link {
-    border-bottom: 4px solid white;
-    transition: none;
+.menu {
+    position: relative;
+}
 
-    &.active {
+.menu-indicator {
+    position: absolute;
+    height: 4px;
+    background-color: var(--bs-link-color);
+    pointer-events: none;
+    transition:
+        left 0.3s ease,
+        top 0.3s ease,
+        width 0.3s ease;
+}
+
+.nav-link {
+    border-bottom: 4px solid transparent;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-indicator {
         transition: none;
-        border-bottom: 4px solid;
     }
 }
 
 @media (prefers-color-scheme: dark) {
     .nav-link {
         transition: none;
-        border-bottom: 4px solid #222;
-
-        &.active {
-            transition: none;
-            border-bottom: 4px solid;
-        }
+        border-bottom: 4px solid transparent;
     }
 }
