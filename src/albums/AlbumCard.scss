@@ -25,9 +25,9 @@
         width: inherit;
         height: inherit;
 
-        @media (pointer: fine) {
+        @media (hover) {
             filter: opacity(0.15) saturate(0.5) blur(0px) brightness(0.9);
-            transition: all 0.25s ease-out;
+            transition: all 0.4s ease-out;
         }
     }
 

@@ -13,23 +13,23 @@
 @keyframes menu-content-enter-from-left {
     from {
         opacity: 0;
-        transform: translateX(-32px);
+        transform: translateX(-50px);
     }
 }
 
 @keyframes menu-content-enter-from-right {
     from {
         opacity: 0;
-        transform: translateX(32px);
+        transform: translateX(50px);
     }
 }
 
 .menu-content--from-left {
-    animation: menu-content-enter-from-left 0.35s ease;
+    animation: menu-content-enter-from-left 0.5s ease;
 }
 
 .menu-content--from-right {
-    animation: menu-content-enter-from-right 0.35s ease;
+    animation: menu-content-enter-from-right 0.5s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

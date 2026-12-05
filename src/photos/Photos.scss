@@ -8,7 +8,7 @@ $imgHoverScale: 1.05;
     .react-photo-album {
         img {
             filter: brightness(1);
-            transition: All 0.5s ease-in-out;
+            transition: All 0.4s ease-out;
         }
         img:hover {
             filter: brightness(1.05);
