@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter as Router } from 'react-router'
-import { ErrorMessage } from './ErrorMessage'
-import LoadingIndicator from './LoadingIndicator'
+import { ErrorMessage } from './components/ErrorMessage'
+import LoadingIndicator from './components/LoadingIndicator'
 import MainContent from './MainContent'
 import type { PhotoLibraryIndex } from './types'
 
