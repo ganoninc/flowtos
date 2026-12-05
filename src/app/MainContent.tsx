@@ -1,19 +1,19 @@
 import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import Menu from './navigation/Menu'
-import RoutesConfig from './routing/RoutesConfig'
-import LoadingIndicator from './components/LoadingIndicator'
-import ContentReady from './components/ContentReady'
-import SSRRedirect from './routing/SSRRedirect'
-import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from './navigation/menuNavigation'
-import { preloadRouteChunks } from './routing/preloadRoutes'
-import type { PhotoLibraryIndex } from './types'
+import Menu from '../navigation/Menu'
+import RoutesConfig from '../routing/RoutesConfig'
+import LoadingIndicator from '../components/LoadingIndicator'
+import ContentReady from '../components/ContentReady'
+import SSRRedirect from '../routing/SSRRedirect'
+import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from '../navigation/menuNavigation'
+import { preloadRouteChunks } from '../routing/preloadRoutes'
+import type { PhotoLibraryIndex } from '../types'
 
-const Photos = lazy(() => import('./photos/Photos'))
-const Albums = lazy(() => import('./albums/Albums'))
-const Album = lazy(() => import('./albums/Album'))
-const About = lazy(() => import('./about/About'))
-const PageNotFound = lazy(() => import('./page-not-found/PageNotFound'))
+const Photos = lazy(() => import('../photos/Photos'))
+const Albums = lazy(() => import('../albums/Albums'))
+const Album = lazy(() => import('../albums/Album'))
+const About = lazy(() => import('../about/About'))
+const PageNotFound = lazy(() => import('../page-not-found/PageNotFound'))
 
 type MainContentProps = {
     photoLibraryIndex: PhotoLibraryIndex

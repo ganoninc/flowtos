@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter as Router } from 'react-router'
-import { ErrorMessage } from './components/ErrorMessage'
-import LoadingIndicator from './components/LoadingIndicator'
+import { ErrorMessage } from '../components/ErrorMessage'
+import LoadingIndicator from '../components/LoadingIndicator'
 import MainContent from './MainContent'
-import type { PhotoLibraryIndex } from './types'
+import type { PhotoLibraryIndex } from '../types'
 
 import './Flowtos.scss'
 import { Container } from 'react-bootstrap'
