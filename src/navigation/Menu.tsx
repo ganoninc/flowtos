@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import Nav from 'react-bootstrap/Nav'
 import { useNavigate } from 'react-router'
 import { MenuItemKey } from './menuItemKey'
-import { Route } from './routing/routes'
+import { Route } from '../routing/routes'
 
 import './Menu.scss'
 
