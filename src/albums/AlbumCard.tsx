@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
 import { RouteBuilder } from '../routing/routes'
 import { Col } from 'react-bootstrap'
@@ -17,15 +17,11 @@ type AlbumCardProps = {
 
 const AlbumCard = (props: AlbumCardProps) => {
     const { name, albumId, cover, cover2x, placeholderSrc, scrollPosition } = props
-    const navigate = useNavigate()
-
-    const openAlbum = () => {
-        navigate(RouteBuilder.buildViewAlbumRoute(albumId))
-    }
+    const albumRoute = RouteBuilder.buildViewAlbumRoute(albumId)
 
     return (
         <Col xs={12} sm={12} md={6} lg={4} xl={3} className='mb-4'>
-            <div className='album-card' onClick={openAlbum}>
+            <Link className='album-card' to={albumRoute}>
                 <LazyLoadImage
                     alt={name}
                     scrollPosition={scrollPosition}
@@ -38,7 +34,7 @@ const AlbumCard = (props: AlbumCardProps) => {
                     wrapperClassName='lazy-loader'
                 />
                 <span className='py-2 name'>{name}</span>
-            </div>
+            </Link>
         </Col>
     )
 }
