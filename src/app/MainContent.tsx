@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
+import { Suspense, useCallback, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import Menu from '../navigation/Menu'
 import RoutesConfig from '../routing/RoutesConfig'
@@ -7,13 +7,14 @@ import ContentReady from '../components/ContentReady'
 import SSRRedirect from '../routing/SSRRedirect'
 import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from '../navigation/menuNavigation'
 import { preloadRouteChunks } from '../routing/preloadRoutes'
+import {
+    LazyAbout,
+    LazyAlbum,
+    LazyAlbums,
+    LazyPageNotFound,
+    LazyPhotos,
+} from '../routing/lazyRoutes'
 import type { PhotoLibraryIndex } from '../types'
-
-const Photos = lazy(() => import('../photos/Photos'))
-const Albums = lazy(() => import('../albums/Albums'))
-const Album = lazy(() => import('../albums/Album'))
-const About = lazy(() => import('../about/About'))
-const PageNotFound = lazy(() => import('../page-not-found/PageNotFound'))
 
 type MainContentProps = {
     photoLibraryIndex: PhotoLibraryIndex
@@ -69,34 +70,34 @@ const MainContent = ({ photoLibraryIndex, photoLibraryEndpoint }: MainContentPro
                 <ContentReady key={activeItemKey} onReady={revealContent}>
                     <RoutesConfig
                         Photos={
-                            <Photos
+                            <LazyPhotos
                                 photoList={photoLibraryIndex.allPhotos}
                                 sharedPhotosData={photoLibraryIndex.sharedPhotosData}
                                 photoLibraryEndpoint={photoLibraryEndpoint}
                             />
                         }
                         Albums={
-                            <Albums
+                            <LazyAlbums
                                 albumList={photoLibraryIndex.albums}
                                 sharedPhotosData={photoLibraryIndex.sharedPhotosData}
                                 photoLibraryEndpoint={photoLibraryEndpoint}
                             />
                         }
                         Album={
-                            <Album
+                            <LazyAlbum
                                 albumList={photoLibraryIndex.albums}
                                 sharedPhotosData={photoLibraryIndex.sharedPhotosData}
                                 photoLibraryEndpoint={photoLibraryEndpoint}
                             />
                         }
                         About={
-                            <About
+                            <LazyAbout
                                 models={photoLibraryIndex.models}
                                 photoLibraryEndpoint={photoLibraryEndpoint}
                             />
                         }
                         PageNotFound={
-                            <PageNotFound
+                            <LazyPageNotFound
                                 photos={photoLibraryIndex.sharedPhotosData}
                                 photoLibraryEndpoint={photoLibraryEndpoint}
                             />
