@@ -4,6 +4,7 @@ import Menu from '../navigation/Menu'
 import RoutesConfig from '../routing/RoutesConfig'
 import LoadingIndicator from '../components/LoadingIndicator'
 import ContentReady from '../components/ContentReady'
+import ErrorBoundary from '../components/ErrorBoundary'
 import SSRRedirect from '../routing/SSRRedirect'
 import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from '../navigation/menuNavigation'
 import { preloadRouteChunks } from '../routing/preloadRoutes'
@@ -66,46 +67,48 @@ const MainContent = ({ photoLibraryIndex, photoLibraryEndpoint }: MainContentPro
     return (
         <>
             <Menu displayAlbums={displayAlbums} activeItemKey={activeItemKey} />
-            <Suspense fallback={<LoadingIndicator />}>
-                <ContentReady key={activeItemKey} onReady={revealContent}>
-                    <RoutesConfig
-                        Photos={
-                            <LazyPhotos
-                                photoList={photoLibraryIndex.allPhotos}
-                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
-                                photoLibraryEndpoint={photoLibraryEndpoint}
-                            />
-                        }
-                        Albums={
-                            <LazyAlbums
-                                albumList={photoLibraryIndex.albums}
-                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
-                                photoLibraryEndpoint={photoLibraryEndpoint}
-                            />
-                        }
-                        Album={
-                            <LazyAlbum
-                                albumList={photoLibraryIndex.albums}
-                                sharedPhotosData={photoLibraryIndex.sharedPhotosData}
-                                photoLibraryEndpoint={photoLibraryEndpoint}
-                            />
-                        }
-                        About={
-                            <LazyAbout
-                                models={photoLibraryIndex.models}
-                                photoLibraryEndpoint={photoLibraryEndpoint}
-                            />
-                        }
-                        PageNotFound={
-                            <LazyPageNotFound
-                                photos={photoLibraryIndex.sharedPhotosData}
-                                photoLibraryEndpoint={photoLibraryEndpoint}
-                            />
-                        }
-                        SSRRedirect={<SSRRedirect />}
-                    />
-                </ContentReady>
-            </Suspense>
+            <ErrorBoundary key={activeItemKey}>
+                <Suspense fallback={<LoadingIndicator />}>
+                    <ContentReady key={activeItemKey} onReady={revealContent}>
+                        <RoutesConfig
+                            Photos={
+                                <LazyPhotos
+                                    photoList={photoLibraryIndex.allPhotos}
+                                    sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                    photoLibraryEndpoint={photoLibraryEndpoint}
+                                />
+                            }
+                            Albums={
+                                <LazyAlbums
+                                    albumList={photoLibraryIndex.albums}
+                                    sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                    photoLibraryEndpoint={photoLibraryEndpoint}
+                                />
+                            }
+                            Album={
+                                <LazyAlbum
+                                    albumList={photoLibraryIndex.albums}
+                                    sharedPhotosData={photoLibraryIndex.sharedPhotosData}
+                                    photoLibraryEndpoint={photoLibraryEndpoint}
+                                />
+                            }
+                            About={
+                                <LazyAbout
+                                    models={photoLibraryIndex.models}
+                                    photoLibraryEndpoint={photoLibraryEndpoint}
+                                />
+                            }
+                            PageNotFound={
+                                <LazyPageNotFound
+                                    photos={photoLibraryIndex.sharedPhotosData}
+                                    photoLibraryEndpoint={photoLibraryEndpoint}
+                                />
+                            }
+                            SSRRedirect={<SSRRedirect />}
+                        />
+                    </ContentReady>
+                </Suspense>
+            </ErrorBoundary>
         </>
     )
 }

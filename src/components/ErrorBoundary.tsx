@@ -1,5 +1,4 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import Button from 'react-bootstrap/Button'
 
 type ErrorBoundaryProps = {
     children: ReactNode
@@ -27,9 +26,9 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                 this.props.fallback ?? (
                     <div className='mb-4'>
                         <p>Something went wrong while displaying this page.</p>
-                        <Button variant='primary' onClick={() => window.location.reload()}>
-                            Reload
-                        </Button>
+                        <a href='#' onClick={() => window.location.reload()}>
+                            Reload the page
+                        </a>
                     </div>
                 )
             )
