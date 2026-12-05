@@ -97,7 +97,7 @@ const Flowtos = ({ photoLibraryEndpoint }: FlowtosProps) => {
                         <h1 className='mt-2'>Jeu de Lumières</h1>
                     </header>
                     <main>{renderMainContent()}</main>
-                    <footer className='mb-5 footer'>
+                    <footer className='mb-5 mt-4 footer'>
                         <Container>
                             <span className='small text-muted'>
                                 All images © 2002-{`${currentYear} `}

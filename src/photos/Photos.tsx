@@ -158,7 +158,7 @@ const Photos = trackWindowScroll((props: PhotosProps) => {
     })
 
     return (
-        <div className='mb-4 photos'>
+        <div className='photos'>
             <FsLightbox
                 toggler={lightboxController.toggler}
                 sources={photos}

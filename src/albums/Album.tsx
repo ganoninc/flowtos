@@ -5,7 +5,7 @@ import BackSignImg from './back-sign.svg'
 import { Route } from '../routes'
 
 import './Album.scss'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 type AlbumProps = {
     albumList: AlbumType[]

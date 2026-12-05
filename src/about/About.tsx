@@ -15,7 +15,7 @@ const About = (props: AboutProps) => {
     const nodeRef = useRef<HTMLDivElement>(null)
 
     const modelsSection = (
-        <div className='models mt-4'>
+        <div className='models'>
             <h2 className='mb-4'>Models</h2>
             <p>Special thanks to these amazing models</p>
             <div className='d-flex justify-content-center flex-wrap models-list'>
