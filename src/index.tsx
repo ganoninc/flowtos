@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import ReactGA from 'react-ga4'
 import './custom.scss'
-import './index.css'
 import Flowtos from './Flowtos'
 
 ReactGA.initialize('G-NKHEEYGE2L')
