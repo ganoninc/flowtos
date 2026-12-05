@@ -1,5 +1,5 @@
 import { MenuItemKey } from './menuItemKey'
-import { Route } from './routes'
+import { Route } from './routing/routes'
 
 export type SlideDirection = 'from-left' | 'from-right'
 

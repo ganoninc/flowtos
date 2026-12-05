@@ -1,12 +1,12 @@
 import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import Menu from './Menu'
-import RoutesConfig from './RoutesConfig'
+import RoutesConfig from './routing/RoutesConfig'
 import LoadingIndicator from './components/LoadingIndicator'
 import ContentReady from './components/ContentReady'
-import SSRRedirect from './SSRRedirect'
+import SSRRedirect from './routing/SSRRedirect'
 import { getActiveMenuItemKey, getMenuItems, getSlideDirection } from './menuNavigation'
-import { preloadRouteChunks } from './preloadRoutes'
+import { preloadRouteChunks } from './routing/preloadRoutes'
 import type { PhotoLibraryIndex } from './types'
 
 const Photos = lazy(() => import('./photos/Photos'))

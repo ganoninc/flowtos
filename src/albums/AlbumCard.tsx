@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
-import { RouteBuilder } from '../routes'
+import { RouteBuilder } from '../routing/routes'
 import { Col } from 'react-bootstrap'
 import type { ScrollPosition } from 'react-lazy-load-image-component'
 

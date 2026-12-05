@@ -7,7 +7,7 @@ import { trackWindowScroll } from 'react-lazy-load-image-component'
 import type { ScrollPosition } from 'react-lazy-load-image-component'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import Photo from './Photo'
-import { RouteBuilder, Route } from '../routes'
+import { RouteBuilder, Route } from '../routing/routes'
 import type { Photo as PhotoType, PhotoReference } from '../types'
 
 import 'react-photo-album/rows.css'

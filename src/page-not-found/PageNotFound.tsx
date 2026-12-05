@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Route } from '../routes'
+import { Route } from '../routing/routes'
 import type { Photo } from '../types'
 
 import './PageNotFound.scss'

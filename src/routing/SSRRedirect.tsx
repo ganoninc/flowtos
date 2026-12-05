@@ -1,5 +1,5 @@
 import { useParams, useMatch, Navigate } from 'react-router'
-import LoadingIndicator from './components/LoadingIndicator'
+import LoadingIndicator from '../components/LoadingIndicator'
 import { Route, RouteBuilder } from './routes'
 
 const SSRRedirect = () => {

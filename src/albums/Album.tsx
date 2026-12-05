@@ -2,7 +2,7 @@ import { NavLink, useParams, useNavigate } from 'react-router'
 import Photos from '../photos/Photos'
 import type { Album as AlbumType, Photo } from '../types'
 import BackSignImg from './back-sign.svg'
-import { Route } from '../routes'
+import { Route } from '../routing/routes'
 
 import './Album.scss'
 import React, { useEffect, useRef } from 'react'

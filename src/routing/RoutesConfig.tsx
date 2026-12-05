@@ -1,6 +1,6 @@
 import { ReactElement } from 'react'
 import { Routes, Route } from 'react-router'
-import { GATracker } from './analytics/GATracker'
+import { GATracker } from '../analytics/GATracker'
 import { Route as RoutePath } from './routes'
 
 type RoutesConfigProps = {
